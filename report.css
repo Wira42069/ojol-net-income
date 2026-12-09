@@ -1,0 +1,44 @@
+/*
+ * Printable "Earnings evidence report". On screen it is hidden (unless ?report=1 for checking);
+ * when printing, only the report is shown and it is laid out to fit one A4 page for up to 15 trips.
+ */
+.report { display: none; }
+
+body.show-report .app { display: none; }
+body.show-report .report { display: block; width: 186mm; margin: 12mm auto; background: #fff; box-shadow: 0 0 0 1px #ddd; padding: 0; }
+
+.report { color: #111; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 9pt; line-height: 1.35; }
+.report h1 { font-size: 15pt; margin: 0; }
+.report h2 { font-size: 9.5pt; margin: 7pt 0 3pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1pt solid #111; padding-bottom: 2pt; }
+.report .r-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10pt; border-bottom: 3pt solid #111; padding-bottom: 5pt; }
+.report .r-meta { text-align: right; font-size: 8pt; color: #444; }
+.report .r-sample { font-weight: 700; font-size: 8pt; border: 1pt solid #111; padding: 2pt 5pt; display: inline-block; margin-top: 4pt; }
+.report .r-cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12pt; align-items: start; }
+.report table { width: 100%; border-collapse: collapse; font-size: 8pt; }
+.report th, .report td { border-bottom: 0.5pt solid #bbb; padding: 2pt 3pt; text-align: left; vertical-align: top; }
+.report th { font-size: 6.5pt; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1pt solid #111; white-space: normal; vertical-align: bottom; overflow-wrap: normal; hyphens: manual; }
+.report td.r, .report th.r { text-align: right; }
+.report .kv td:first-child { color: #333; }
+.report .kv td:last-child { text-align: right; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+.report .kv tr.big td { font-size: 10pt; border-top: 1pt solid #111; }
+.report .num { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+.report .trips { table-layout: fixed; }
+.report .trips td { font-size: 7.3pt; overflow-wrap: normal; hyphens: manual; }
+.report .trips .ln { font-size: 6.5pt; color: #444; }
+.report .trips .ln { display: block; }
+.report .trips td.num .ln { white-space: normal; font-family: inherit; }
+.report .note { font-size: 7.5pt; color: #333; margin: 4pt 0 0; }
+.report .capline { border: 1pt solid #111; padding: 4pt 6pt; margin-top: 6pt; font-size: 8.5pt; }
+.report .wf svg { width: 100%; height: auto; }
+.report .wf-label, .report .wf-value { font-size: 10px; }
+.report .wf-label-2 { font-size: 9px; }
+.report .r-foot { margin-top: 8pt; padding-top: 4pt; border-top: 2pt solid #111; font-weight: 700; font-size: 8.5pt; }
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .app { display: none !important; }
+  .report { display: block !important; width: auto; margin: 0; box-shadow: none; }
+  .report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report table, .report .wf { break-inside: avoid; }
+}

@@ -1,0 +1,21 @@
+# secrets and local env (keep only the blank example)
+.env*
+!.env.example
+
+# Vercel and dependencies
+.vercel
+node_modules/
+
+# never commit real screenshots: images are only allowed inside samples/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.heif
+*.gif
+!samples/**
+
+# OS / editor
+.DS_Store
+Thumbs.db

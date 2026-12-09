@@ -1,0 +1,14 @@
+{
+  "name": "ojol-net-income",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Net Ojol: a driver-side audit of the effective cut, net income and net pay per hour.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node dev-server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Net Ojol</title>
+  <meta name="description" content="A driver-side audit: what the customer paid, every deduction, the effective cut versus 8%, and net pay per hour after fuel and costs.">
+  <meta name="theme-color" content="#1c2329">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2329'/%3E%3Crect x='7' y='9' width='5' height='16' rx='1' fill='%23ffb81c'/%3E%3Crect x='14' y='13' width='5' height='12' rx='1' fill='%23e8eef2'/%3E%3Crect x='21' y='17' width='5' height='8' rx='1' fill='%2338b27a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="Net Ojol">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name" data-i18n="app.name">Net Ojol</span>
+          <span class="brand-tag" data-i18n="app.tagline">Driver net income audit</span>
+        </a>
+        <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <div class="hero-main">
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1 data-i18n="hero.title">The commission cap is 8%. Is it 8% on your trips?</h1>
+          <p class="lede" data-i18n="hero.lede"></p>
+          <div class="cta">
+            <button type="button" class="btn btn-primary" id="btn-sample" data-i18n="hero.sample">Try sample day</button>
+            <a class="btn btn-ghost" href="#add" data-i18n="hero.own">Enter my trips</a>
+          </div>
+          <ul class="facts">
+            <li data-i18n="hero.privacy"></li>
+            <li data-i18n="hero.how"></li>
+          </ul>
+        </div>
+        <aside class="context" aria-labelledby="ctx-title">
+          <h2 id="ctx-title" data-i18n="ctx.title">Why this exists</h2>
+          <p data-i18n="ctx.cap"></p>
+          <p data-i18n="ctx.case"></p>
+          <p data-i18n="ctx.net"></p>
+          <p class="strong" data-i18n="ctx.tool"></p>
+          <p class="small muted" data-i18n="ctx.source"></p>
+        </aside>
+      </section>
+
+      <section class="wrap inputs" id="add">
+        <details class="panel setup" id="setup" open>
+          <summary><span data-i18n="setup.title">Your day: assumptions</span></summary>
+          <p class="muted small" data-i18n="setup.hint"></p>
+          <div class="grid4">
+            <label class="field"><span data-i18n="setup.fuel"></span><input id="s-fuel" inputmode="decimal" autocomplete="off" placeholder="Rp"></label>
+            <label class="field"><span data-i18n="setup.kmpl"></span><input id="s-kmpl" inputmode="decimal" autocomplete="off" placeholder="km/l"></label>
+            <label class="field"><span data-i18n="setup.other"></span><input id="s-other" inputmode="decimal" autocomplete="off" placeholder="Rp"></label>
+            <label class="field"><span data-i18n="setup.hours"></span><input id="s-hours" inputmode="decimal" autocomplete="off" placeholder="h"></label>
+          </div>
+        </details>
+
+        <div class="panel add">
+          <h2 data-i18n="add.title">Add trips</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" id="tab-manual" aria-selected="true" aria-controls="pane-manual" data-i18n="add.tabManual">Type it in</button>
+            <button type="button" role="tab" id="tab-upload" aria-selected="false" aria-controls="pane-upload" data-i18n="add.tabUpload">Upload screenshots</button>
+          </div>
+          <div role="tabpanel" id="pane-manual" aria-labelledby="tab-manual"></div>
+          <div role="tabpanel" id="pane-upload" aria-labelledby="tab-upload" hidden>
+            <p class="muted small" data-i18n="up.hint" data-i18n-max="15"></p>
+            <div class="dropzone" id="drop">
+              <label class="btn btn-secondary">
+                <input type="file" id="file-shots" accept="image/*" multiple hidden>
+                <span data-i18n="up.add">Add screenshots</span>
+              </label>
+              <span class="muted small" data-i18n="up.drop"></span>
+            </div>
+            <div class="cards" id="shot-cards"></div>
+            <button type="button" class="btn btn-primary" id="btn-read" hidden data-i18n="up.read">Read screenshots</button>
+            <p class="form-msg" id="up-msg" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap results" id="results" tabindex="-1" aria-labelledby="res-title"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p data-i18n="footer.disclaimer"></p>
+        <p data-i18n="footer.privacy"></p>
+        <p data-i18n="footer.ai"></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Printable evidence report: hidden on screen, the only thing printed. -->
+  <article class="report" id="report" aria-hidden="true"></article>
+
+  <script src="i18n.js"></script>
+  <script src="calc.js"></script>
+  <script src="csv.js"></script>
+  <script src="image.js"></script>
+  <script src="samples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
